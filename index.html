@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zink — image to text, and back</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⇄</span>
+    <div>
+      <h1>Zink</h1>
+      <p class="sub">Turn an image into a text code. Turn the code back into the same image.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tab-encode" role="tab" aria-selected="true">Encode</button>
+    <button class="tab" id="tab-decode" role="tab" aria-selected="false">Decode</button>
+  </div>
+
+  <!-- Encode -->
+  <section id="panel-encode" class="panel" role="tabpanel">
+    <div class="card">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <span class="drop-icon" aria-hidden="true">＋</span>
+        <span class="drop-title">Pick an image or drop it here</span>
+        <span class="muted">PNG, JPG, WebP or GIF · your file stays on this device</span>
+      </label>
+
+      <label class="field-label" for="password">Password <span class="muted">(optional)</span></label>
+      <input type="password" id="password" class="input" placeholder="Leave empty for no lock" autocomplete="new-password" spellcheck="false">
+      <p class="note">A password locks the code, so only people who know it can rebuild the image. There is no reset: if you lose the password, the image is gone.</p>
+      <p class="note hidden" id="crypto-note"></p>
+      <p class="note" id="encode-note"></p>
+    </div>
+
+    <div class="card hidden" id="encode-result">
+      <div class="row">
+        <div class="preview small">
+          <img id="orig-img" alt="Original image">
+        </div>
+        <div class="grow">
+          <div class="badge" id="match-badge">Checking…</div>
+          <p class="muted" id="match-detail"></p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Image file</span>
+          <span class="stat-value" id="orig-size">–</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Text file</span>
+          <span class="stat-value" id="text-size">–</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="save-label">Saved</span>
+          <span class="stat-value" id="save-value">–</span>
+        </div>
+      </div>
+      <p class="note" id="mode-note"></p>
+
+      <div class="code-head">
+        <label class="field-label" for="code">Your text code</label>
+        <span class="badge hidden" id="lock-badge">🔒 Locked</span>
+      </div>
+      <textarea id="code" class="code" spellcheck="false" readonly></textarea>
+      <div class="actions">
+        <button class="btn primary" id="download-txt">Download .txt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decode -->
+  <section id="panel-decode" class="panel hidden" role="tabpanel">
+    <div class="card">
+      <label class="field-label" for="paste">Paste your text code</label>
+      <textarea id="paste" class="code tall" spellcheck="false" placeholder="Paste the whole code here…"></textarea>
+
+      <label class="field-label" for="password-decode">Password <span class="muted">(only if the code is locked)</span></label>
+      <input type="password" id="password-decode" class="input" placeholder="Password" autocomplete="off" spellcheck="false">
+
+      <div class="actions">
+        <button class="btn primary" id="decode-btn">Rebuild image</button>
+        <button class="btn" id="pick-txt">Open .txt file</button>
+        <input type="file" id="txt-file" accept=".txt,text/plain" hidden>
+      </div>
+      <p class="note" id="decode-note"></p>
+    </div>
+
+    <div class="card hidden" id="decode-result">
+      <div class="row">
+        <div class="preview small">
+          <img id="out-img" alt="Restored image">
+        </div>
+        <div class="grow">
+          <div class="badge" id="out-badge">–</div>
+          <p class="muted" id="out-detail"></p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Text file</span>
+          <span class="stat-value" id="out-text-size">–</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Image file</span>
+          <span class="stat-value" id="out-img-size">–</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Change</span>
+          <span class="stat-value" id="out-change">–</span>
+        </div>
+      </div>
+      <p class="note" id="out-mode-note"></p>
+      <div class="actions">
+        <button class="btn primary" id="download-img">Download image</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>No server, no account. Everything runs in this browser tab.</p>
+</footer>
+
+<script src="app.js?v=6"></script>
+</body>
+</html>
